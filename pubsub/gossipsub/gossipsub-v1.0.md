@@ -361,7 +361,8 @@ been previously seen, the router will forward the message. First, it will
 forward the message to every peer in `peers.floodsub[topic]` for
 backwards-compatibility with [floodsub](#in-the-beginning-was-floodsub). Next,
 it will forward the message to every peer in its local gossipsub topic mesh,
-contained in `mesh[topic]`.
+contained in `mesh[topic]`. As in floodsub, it never forwards the message back
+to its source or to the peer that forwarded it.
 
 After processing the message payload, the router will process the control
 messages:
