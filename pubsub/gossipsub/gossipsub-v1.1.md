@@ -550,6 +550,9 @@ The following parameters apply globally:
 | `GossipFactor`       | Float [0.0, 1.0] | % of peers to send gossip to, if we have more than `D_lazy` available  | `0.25`             |
 | `D_score`            | Integer          | Number of peers to retain by score when pruning because of oversubscription | 4 or 5 for a `D` of 6. |
 | `D_out`              | Integer          | Number of outbound connections to keep in the mesh. Must be less than `D_lo` and at most `D/2`  | 2 for a `D` of 6        |
+| `MaxIHaveMessages`   | Integer          | Number of `IHAVE` messages processed from a peer per heartbeat. See [Spam Protection Measures](#spam-protection-measures) | `10` |
+| `MaxIHaveLength`     | Integer          | Number of message IDs from the `IHAVE` messages of a peer processed per heartbeat. See [Spam Protection Measures](#spam-protection-measures) | `5000` |
+| `GossipRetransmission` | Integer        | Number of times a message is sent to a peer in response to its `IWANT` messages. See [Spam Protection Measures](#spam-protection-measures) | `3` |
 
 The remaining parameters apply to [Peer Scoring](#peer-scoring). Because many parameters are
 interrelated and may be application-specific, reasonable defaults are not shown here. See
@@ -627,11 +630,11 @@ In order counter spam that elicits responses and consumes resources, some measur
 - `IWANT` message responses are limited in the number of retransmissions to a certain peer;
   in gossipsub v1.0 the router always responds to `IWANT` messages when the message in the cache.
   In gossipsub v1.1 the router responds a limited number of times to each peer so that `IWANT` spam
-  does not cause a signficant drain of resources.
+  does not cause a signficant drain of resources. The parameter `GossipRetransmission` sets this limit.
 - `IHAVE` messages are capped to a certain number of `IHAVE` messages and aggregate number of message
   IDs advertised per heartbeat, in order to reduce the exposure to floods. If more `IHAVE` advertisements
   are received than the limit (or more messages are advertised than the limit), then additional `IHAVE`
-  messages are ignored.
+  messages are ignored. The parameters `MaxIHaveMessages` and `MaxIHaveLength` set these limits.
 - In flight `IWANT` requests, sent as a response to an `IHAVE` advertisement, are probabilistically tracked.
   For each `IHAVE` advertisement which elicits an `IWANT` request, the router tracks a random message ID
   within the advertised set. If the message is not received (from any peer) within a period of time, then
