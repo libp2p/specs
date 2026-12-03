@@ -236,7 +236,7 @@ More specifically, the following thresholds apply:
 - `GraylistThreshold`: when a peer's score drops below this threshold, the peer is graylisted and
   its RPCs are ignored. This threshold must be negative, and less than the gossip/publish threshold.
 - `AcceptPXThreshold`: when a peer sends us PX information with a prune, we only accept it and connect
-  to the supplied peers if the originating peer's score exceeds this threshold. This threshold should
+  to the supplied peers if the originating peer's score is at least this threshold. This threshold should
   be non-negative and for increased security a large positive score attainable only by bootstrappers
   and other trusted well-connected peers.
 - `OpportunisticGraftThreshold`: when the median peer score in the mesh drops below this value, the
