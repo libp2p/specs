@@ -393,7 +393,7 @@ In pseudo-go:
 // topic configuration parameters
 var FirstMessageDeliveriesCap float64
 
-// couner updated every time a first message delivery occurs
+// counter updated every time a first message delivery occurs
 var firstMessageDeliveries float64
 
 // counter update
@@ -545,7 +545,7 @@ The following parameters apply globally:
 | Parameter            | Type             | Description                                                            | Reasonable Default |
 |----------------------|------------------|------------------------------------------------------------------------|--------------------|
 | `PruneBackoff`       | Duration         | Time after pruning a mesh peer before we consider grafting them again. | `1 minute`         |
-| `UnsubscribeBackoff` | Duration         | Backoff to use when unsuscribing from a topic. Should not resubscribe to this topic before it expired. | `10 seconds`         |
+| `UnsubscribeBackoff` | Duration         | Backoff to use when unsubscribing from a topic. Should not resubscribe to this topic before it expired. | `10 seconds`         |
 | `FloodPublish`       | Boolean          | Whether to enable flood publishing                                     | `true`             |
 | `GossipFactor`       | Float [0.0, 1.0] | % of peers to send gossip to, if we have more than `D_lazy` available  | `0.25`             |
 | `D_score`            | Integer          | Number of peers to retain by score when pruning because of oversubscription | 4 or 5 for a `D` of 6. |
@@ -613,7 +613,7 @@ will contribute to their total score according to the `TopicWeight` parameter.
 | `MeshMessageDeliveriesThreshold`  | Float    | Value for `P₃` below which we start penalizing peers.                 | Should be positive. Value depends on expected message rate for topic. |
 | `MeshMessageDeliveriesCap`        | Float    | Maximum value for `P₃`.                                               | Must be >= `MeshMessageDeliveriesThreshold`.                          |
 | `MeshMessageDeliveriesActivation` | Duration | Time a peer must be in the mesh before we start applying `P₃` score.  |                                                                       |
-| `MeshMessageDeliveryWindow`       | Duration | Time after first delivery that is considered "near-first".            | Should be small, e.g. 1-5 ms.                                         |
+| `MeshMessageDeliveriesWindow`     | Duration | Time after first delivery that is considered "near-first".            | Should be small, e.g. 1-5 ms.                                         |
 | **`P₃b`**                         |          | **Mesh Message Delivery Failures**                                    |                                                                       |
 | `MeshFailurePenaltyWeight`        | Weight   | Weight of `P₃b`.                                                      | Should be negative, to penalize failed deliveries.                    |
 | `MeshFailurePenaltyDecay`         | Float    | Decay factor for `P₃b`.                                               |                                                                       |
