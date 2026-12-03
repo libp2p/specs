@@ -325,8 +325,8 @@ The parameters are defined as follows:
   by using a small number of IPs. The parameter is mixed with a negative weight.
 - `P₇`: **Behavioural Penalty**. This parameter captures penalties applied for misbehaviour. The
   parameter has an associated (decaying) counter, which is explicitly incremented by the router on
-  specific events. The value of the parameter is the square of the counter and is mixed with a negative
-  weight.
+  specific events. The value of the parameter is the square of the amount by which the counter exceeds
+  `BehaviourPenaltyThreshold` (zero when it does not), and is mixed with a negative weight.
 
 The `TopicCap` function allows the application to specify an optional cap to the contribution to the
 score across all topics.
@@ -589,6 +589,7 @@ which topics they are subscribed to:
 | `IPColocationFactorThreshold` | Integer | Number of IPs a peer may have before being penalized. | Must be at least 1. Values above threshold will be penalized. |
 | `BehaviourPenaltyWeight`      | Weight  | Weight of `P₇`, the behaviour penalty.                | Must be negative to penalize peers for misbehaviour. |
 | `BehaviourPenaltyDecay`       | Float   | Decay factor for `P₇`.                                | Must be between 0 and 1. |
+| `BehaviourPenaltyThreshold`   | Float   | Counter value up to which `P₇` is zero.               | Must be non-negative. |
 
 The remaining parameters are applied to a peer's behavior within a single topic. Implementations
 should be able to accept configurations for multiple topics, keyed by topic ID string. Each topic
