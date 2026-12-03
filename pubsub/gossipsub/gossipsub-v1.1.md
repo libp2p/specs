@@ -611,9 +611,9 @@ will contribute to their total score according to the `TopicWeight` parameter.
 | `FirstMessageDeliveriesCap`       | Float    | Maximum value for `P₂`.                                               |                                                                       |
 | **`P₃`**                          |          | **Mesh Message Delivery Rate**                                        |                                                                       |
 | `MeshMessageDeliveriesWeight`     | Weight   | Weight of `P₃`.                                                       | Should be negative, to penalize peers below threshold.                |
-| `MeshMessageDeliveriesDecay`      | Float    | Decay factor  for `P₃`.                                               |                                                                       |
-| `MeshMessageDeliveriesThreshold`  | Float    | Value for `P₃` below which we start penalizing peers.                 | Should be positive. Value depends on expected message rate for topic. |
-| `MeshMessageDeliveriesCap`        | Float    | Maximum value for `P₃`.                                               | Must be >= `MeshMessageDeliveriesThreshold`.                          |
+| `MeshMessageDeliveriesDecay`      | Float    | Decay factor for the `P₃` counter.                                    |                                                                       |
+| `MeshMessageDeliveriesThreshold`  | Float    | Value of the `P₃` counter below which we start penalizing peers.      | Should be positive. Value depends on expected message rate for topic. |
+| `MeshMessageDeliveriesCap`        | Float    | Maximum value of the `P₃` counter.                                    | Must be >= `MeshMessageDeliveriesThreshold`.                          |
 | `MeshMessageDeliveriesActivation` | Duration | Time a peer must be in the mesh before we start applying `P₃` score.  |                                                                       |
 | `MeshMessageDeliveriesWindow`     | Duration | Time after first delivery that is considered "near-first".            | Should be small, e.g. 1-5 ms.                                         |
 | **`P₃b`**                         |          | **Mesh Message Delivery Failures**                                    |                                                                       |
