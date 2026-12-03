@@ -308,8 +308,9 @@ The parameters are defined as follows:
   number of messages so that they can be removed from the mesh. The parameter is mixed with a negative
   weight.
 - `P₃b`: **Mesh Message Delivery Failures** for a topic. This is a sticky parameter that counts the number
-  of mesh message delivery failures. Whenever a peer is pruned with a negative score, the parameter
-  is augmented by the rate deficit at the time of prune. This is intended to keep history of prunes
+  of mesh message delivery failures. Whenever a peer is pruned with an active deficit in message
+  delivery, the parameter is augmented by the square of the rate deficit at the time of prune. This
+  is intended to keep history of prunes
   so that a peer that was pruned because of underdelivery cannot quickly get re-grafted into the
   mesh. The parameter is mixed with negative weight.
 - `P₄`: **Invalid Messages** for a topic. This is the number of invalid messages delivered in the topic.
