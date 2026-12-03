@@ -484,13 +484,14 @@ p4 := invalidMessageDeliveries * invalidMessageDeliveries
 
 ##### Parameter Decay
 
-The counters associated with `P₂`, `P₃`, `P₃b`, and `P₄` decay periodically by multiplying with a configurable
+The counters associated with `P₂`, `P₃`, `P₃b`, `P₄` and `P₇` decay periodically by multiplying with a configurable
 decay factor. When the value drops below a threshold it is considered zero.
 
 In pseudo-go:
 ```go
 // decay factors
 var FirstMessageDeliveriesDecay, MeshMessageDeliveriesDecay, MeshFailurePenaltyDecay, InvalidMessageDeliveriesDecay float64
+var BehaviourPenaltyDecay float64
 
 // 0-threshold
 var DecayToZero float64
@@ -514,6 +515,11 @@ if meshFailurePenalty < DecayToZero {
 invalidMessageDeliveries *= InvalidMessageDeliveriesDecay
 if invalidMessageDeliveries < DecayToZero {
   invalidMessageDeliveries = 0
+}
+
+behaviourPenalty *= BehaviourPenaltyDecay
+if behaviourPenalty < DecayToZero {
+  behaviourPenalty = 0
 }
 ```
 
