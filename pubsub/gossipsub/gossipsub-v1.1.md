@@ -585,8 +585,8 @@ which topics they are subscribed to:
 | Parameter                     | Type    | Description                                           | Constraints                                                   |
 |-------------------------------|---------|-------------------------------------------------------|---------------------------------------------------------------|
 | `AppSpecificWeight`           | Weight  | Weight of `P₅`, the application-specific score.       | Must be positive, however score values may be negative.       |
-| `IPColocationFactorWeight`    | Weight  | Weight of `P₆`, the IP colocation score.              | Must be negative, to penalize peers with multiple IPs.        |
-| `IPColocationFactorThreshold` | Integer | Number of IPs a peer may have before being penalized. | Must be at least 1. Values above threshold will be penalized. |
+| `IPColocationFactorWeight`    | Weight  | Weight of `P₆`, the IP colocation score.              | Must be negative, to penalize peers sharing an IP.            |
+| `IPColocationFactorThreshold` | Integer | Number of peers sharing an IP before being penalized. | Must be at least 1. Values above threshold will be penalized. |
 | `BehaviourPenaltyWeight`      | Weight  | Weight of `P₇`, the behaviour penalty.                | Must be negative to penalize peers for misbehaviour. |
 | `BehaviourPenaltyDecay`       | Float   | Decay factor for `P₇`.                                | Must be between 0 and 1. |
 
