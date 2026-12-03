@@ -601,7 +601,7 @@ will contribute to their total score according to the `TopicWeight` parameter.
 | `TopicWeight`                     | Weight   | How much does behavior in this topic contribute to the overall score? |                                                                       |
 | **`P₁`**                          |          | **Time in Mesh**                                                      |                                                                       |
 | `TimeInMeshWeight`                | Weight   | Weight of `P₁`.                                                       | Should be a small positive value.                                     |
-| `TimeInMeshQuantum`               | Duration | Time a peer must be in mesh to accrue one "point" for `P₁`.           |                                                                       |
+| `TimeInMeshQuantum`               | Duration | Time a peer must be in mesh to accrue one "point" for `P₁`.           | Must be positive.                                                     |
 | `TimeInMeshCap`                   | Float    | Maximum value for `P₁`.                                               | Should be a small positive value.                                     |
 | **``P₂``**                        |          | **First Message Deliveries**                                          |                                                                       |
 | `FirstMessageDeliveriesWeight`    | Weight   | Weight of `P₂`.                                                       | Should be positive, to reward fast peers.                             |
