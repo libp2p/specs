@@ -12,7 +12,7 @@ Interest Group: [@kamilsa](https://github.com/kamilsa), [@fjl](https://github.co
 
 Multistream-select v1 negotiates a protocol on every stream through a
 length-prefixed, newline-terminated text exchange: both peers first send
-the `/multistream/1.0.0` header, then the dialer proposes a protocol id,
+the `/multistream/1.0.0` header, then the dialer proposes a protocol ID,
 which the responder accepts by echoing it or rejects with `na`.
 Application data cannot flow until that completes, and a dialer
 supporting several versions proposes them one at a time, so each rejection
@@ -122,25 +122,26 @@ no counterpart to v1's optional `ls` listing.
 
 ### Negotiating a Protocol
 
-The opening peer sends `0x00` followed by an unsigned varint counting
-the protocol id and its trailing newline, the same format
+The opening peer MUST send `0x00` followed by an unsigned varint counting
+the protocol ID and its trailing newline, the same format
 multistream-select v1 uses.
-Application data follows the declaration immediately, without waiting
+The opening peer MAY send application data immediately after
+the declaration, without waiting
 for a reply.
 
 The receiving peer parses the stream: on a first byte other than `0x00`,
-it resets the stream with error code `0x00`.
+it MUST reset the stream with error code `0x00`.
 It then checks the id against the protocols it speaks.
-If it speaks the protocol it accepts the declaration, sends no response,
-and leaves the stream open.
-If it does not speak the protocol it resets the stream with
-error code `0x01`, protocol not supported.
+If it speaks the protocol it accepts the declaration, sends no negotiation response,
+and hands the stream to the protocol handler
+If the protocol is unsupported, the receiving peer MUST
+reset the stream with error code `0x01`, protocol not supported.
 The opening peer treats any reset arriving before application data as a
-refusal of its declaration. On yamux the code rides the Length field of a WindowUpdate
+refusal of its declaration. On yamux the error code is encoded the Length field of a WindowUpdate
 frame with the RST flag; on QUIC it rides RESET_STREAM.
 
-After a refusal the opening peer may open another stream and declare a
-different protocol id. A refusal does not affect the connection or any
+After a refusal the opening peer MAY open another stream and declare a
+different protocol ID. A refusal does not affect the connection or any
 other stream.
 
 ```mermaid
