@@ -122,9 +122,13 @@ no counterpart to v1's optional `ls` listing.
 
 ### Negotiating a Protocol
 
-The opening peer MUST send `0x00` followed by an unsigned varint counting
-the protocol ID and its trailing newline, the same format
+The opening peer sends `0x00` followed by an unsigned varint counting
+the protocol id and its trailing newline, the same format
 multistream-select v1 uses.
+\```
+0x00<unsigned-varint-length><protocol-id>\n
+\```
+
 The opening peer MAY send application data immediately after
 the declaration, without waiting
 for a reply.
